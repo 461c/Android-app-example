@@ -10,7 +10,7 @@
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。每次推送、提交 PR 或手动运行 [Android APK 工作流](../../actions/workflows/build-apk.yml)，GitHub Actions 都会运行单元测试并构建 APK；打开对应运行记录，在 Artifacts 下载 `android-example-debug`。工作流文件只放在 `.github/workflows/`；构建产物不会提交到仓库。该 APK 使用调试签名，不能作为正式发布包。
+APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。每次推送、提交 PR 或手动运行 [Android APK 工作流](../../actions/workflows/build-apk.yml)，GitHub Actions 都会运行单元测试、模拟器冒烟测试并构建 APK；打开对应运行记录，在 Artifacts 下载 `android-example-debug`。工作流文件只放在 `.github/workflows/`；构建产物不会提交到仓库。该 APK 使用调试签名，不能作为正式发布包。
 
 ## 示例索引
 
@@ -29,7 +29,7 @@ APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。每次推送、提交 P
 | 通知、权限和后台调度 | 用户主动安排提醒；Android 13+ 按需请求通知权限 | `ui/ComponentsScreen.kt`、`platform/Reminders.kt` |
 | 文件和系统选择器 | 导出/导入 JSON；导入前校验，追加而不覆盖原有记录 | `data/AppData.kt` |
 | 网络 | HTTPS 请求示例，展示加载结果和错误 | `ui/AppViewModel.kt` |
-| 自动构建与测试 | Actions 运行筛选逻辑单元测试、构建并上传 APK | `.github/workflows/build-apk.yml`、`src/test/` |
+| 自动构建与测试 | Actions 运行筛选单元测试、模拟器上的保存与绑定服务测试，构建并上传 APK | `.github/workflows/build-apk.yml`、`app/src/test/`、`app/src/androidTest/` |
 
 Android 的四大应用组件是 Activity、Service、BroadcastReceiver 和 ContentProvider。Service 可通过 **started** 或 **bound** 管理生命周期，也可以以前台或后台方式运行；这些是相互交叉的维度，并非四种互斥的服务。Service 的回调默认运行在主线程，耗时工作须转移到协程等后台执行。Android 8+ 限制应用在后台运行普通后台服务；可靠的延迟任务使用 WorkManager。前台服务应当由用户可感知的任务使用，Android 14+ 需要声明匹配的前台服务类型；本项目仅演示 `shortService`，不代表相机、位置或媒体等其他类型的权限条件。
 
