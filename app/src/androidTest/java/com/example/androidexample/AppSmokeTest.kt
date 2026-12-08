@@ -27,6 +27,13 @@ class AppSmokeTest {
         compose.waitUntil(timeoutMillis = 15_000) {
             compose.onAllNodesWithText("模拟器测试待办").fetchSemanticsNodes().isNotEmpty()
         }
+        // Let the save snackbar finish so that a real tap is not covered on small screens.
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText("已保存").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodesWithText("已保存").fetchSemanticsNodes().isEmpty()
+        }
         compose.onNodeWithText("组件").performClick()
         compose.onNodeWithText("绑定服务").performScrollTo().performClick()
         try {
